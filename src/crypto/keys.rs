@@ -41,8 +41,8 @@ mod tests {
         let key = generate_keypair();
         let pubkey = key.verifying_key();
 
-        //let path = PathBuf::from("/tmp/test.key");
-        let path = PathBuf::from("D:/Prog/funtix/test.key");
+        let path = PathBuf::from("/tmp/test.key");
+        //let path = PathBuf::from("D:/Prog/funtix/test.key");
 
         save_key(&key, &path).unwrap();
 
