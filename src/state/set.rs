@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::crypto::sign::{SignError, is_valid_pubkey, verify_input};
-use crate::primitives::{CHAIN_ID, OutPoint, Transaction, UtxoEntry};
+use crate::primitives::{BlockHeader, CHAIN_ID, CoinbaseTx, OutPoint, Transaction, UtxoEntry};
 use crate::serialize::txid::txid;
 
 use super::{COINBASE_MATURITY, CheckError, CheckedTx, MAX_INPUTS, MAX_OUTPUTS, UndoTx};
@@ -9,6 +9,25 @@ use super::{COINBASE_MATURITY, CheckError, CheckedTx, MAX_INPUTS, MAX_OUTPUTS, U
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct UtxoSet {
     entries: BTreeMap<OutPoint, UtxoEntry>,
+}
+
+pub struct Block {
+    pub header: BlockHeader,
+    pub transaction: Vec<Transaction>,
+    pub coinbase: CoinbaseTx,
+}
+
+pub struct CheckedBlock(Block);
+
+impl CheckedBlock {
+    pub fn validate(block: Block) -> Result<Self, ValidationError>{
+        //проверки
+        Ok(CheckedBlock(block))
+    }
+}
+
+pub struct UndoBlock{
+    
 }
 
 impl UtxoSet {
